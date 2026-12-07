@@ -1,0 +1,22 @@
+[project]
+name = "dart-mcp"
+version = "0.1.0"
+description = "DART 전자공시를 AI 에이전트가 조회할 수 있게 해 주는 MCP 서버"
+requires-python = ">=3.10"
+dependencies = ["mcp>=2,<3", "httpx>=0.27"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "anyio>=4"]
+
+[project.scripts]
+dart-mcp = "dart_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dart_mcp"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
